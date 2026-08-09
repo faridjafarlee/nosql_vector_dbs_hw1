@@ -1,0 +1,195 @@
+
+=== Завдання 1. Топ-10 виконавців за середньою популярністю ===
+{
+  artist: 'Olivia Rodrigo',
+  avg_popularity: 87.4
+}
+{
+  artist: 'One Direction',
+  avg_popularity: 83
+}
+{
+  artist: 'Lil Nas X',
+  avg_popularity: 82.8
+}
+{
+  artist: 'Måneskin',
+  avg_popularity: 82.6
+}
+{
+  artist: 'Mora',
+  avg_popularity: 80.3
+}
+{
+  artist: 'Mitski',
+  avg_popularity: 78.3
+}
+{
+  artist: 'Shubh',
+  avg_popularity: 77.8
+}
+{
+  artist: 'Frank Ocean',
+  avg_popularity: 74.1
+}
+{
+  artist: 'Limp Bizkit',
+  avg_popularity: 73.8
+}
+{
+  artist: 'Rvfv',
+  avg_popularity: 73.8
+}
+
+=== Завдання 2. Розподіл треків за настроєм ===
+{
+  track_count: 33220,
+  mood: 'happy'
+}
+{
+  track_count: 30211,
+  mood: 'angry'
+}
+{
+  track_count: 19030,
+  mood: 'sad'
+}
+{
+  track_count: 7279,
+  mood: 'calm'
+}
+
+=== Завдання 3. Найбільш «танцювальний» жанр ===
+{
+  track_count: 1000,
+  genre: 'kids',
+  avg_danceability: 0.779,
+  avg_energy: 0.613,
+  avg_valence: 0.681
+}
+{
+  track_count: 1000,
+  genre: 'chicago-house',
+  avg_danceability: 0.766,
+  avg_energy: 0.733,
+  avg_valence: 0.587
+}
+{
+  track_count: 1000,
+  genre: 'reggaeton',
+  avg_danceability: 0.759,
+  avg_energy: 0.739,
+  avg_valence: 0.643
+}
+{
+  track_count: 1000,
+  genre: 'latino',
+  avg_danceability: 0.757,
+  avg_energy: 0.732,
+  avg_valence: 0.63
+}
+{
+  track_count: 1000,
+  genre: 'reggae',
+  avg_danceability: 0.745,
+  avg_energy: 0.726,
+  avg_valence: 0.648
+}
+{
+  track_count: 1000,
+  genre: 'hip-hop',
+  avg_danceability: 0.736,
+  avg_energy: 0.683,
+  avg_valence: 0.551
+}
+{
+  track_count: 1000,
+  genre: 'dancehall',
+  avg_danceability: 0.734,
+  avg_energy: 0.685,
+  avg_valence: 0.629
+}
+{
+  track_count: 1000,
+  genre: 'minimal-techno',
+  avg_danceability: 0.729,
+  avg_energy: 0.68,
+  avg_valence: 0.284
+}
+{
+  track_count: 1000,
+  genre: 'detroit-techno',
+  avg_danceability: 0.723,
+  avg_energy: 0.711,
+  avg_valence: 0.469
+}
+{
+  track_count: 1000,
+  genre: 'latin',
+  avg_danceability: 0.722,
+  avg_energy: 0.727,
+  avg_valence: 0.631
+}
+
+=== Теор. питання 1а: поріг 1 трек (топ-5) ===
+{
+  track_count: 1,
+  artist: 'Bizarrap',
+  avg_popularity: 99
+}
+{
+  track_count: 1,
+  artist: 'Quevedo',
+  avg_popularity: 99
+}
+{
+  track_count: 3,
+  artist: 'Harry Styles',
+  avg_popularity: 92
+}
+{
+  track_count: 1,
+  artist: 'Luar La L',
+  avg_popularity: 91
+}
+{
+  track_count: 1,
+  artist: 'Beach Weather',
+  avg_popularity: 90
+}
+
+=== Теор. питання 1б: поріг > 50 треків (топ-5) ===
+{
+  track_count: 165,
+  artist: 'BTS',
+  avg_popularity: 68.1
+}
+{
+  track_count: 53,
+  artist: 'Lil Peep',
+  avg_popularity: 66.3
+}
+{
+  track_count: 51,
+  artist: 'Adele',
+  avg_popularity: 64.7
+}
+{
+  track_count: 70,
+  artist: 'Sidhu Moose Wala',
+  avg_popularity: 63.2
+}
+{
+  track_count: 96,
+  artist: 'Anirudh Ravichander',
+  avg_popularity: 62.4
+}
+
+=== Теор. питання 2: розподіл кількості треків по жанрах ===
+{
+  genres: 114,
+  min_n: 999,
+  max_n: 1000,
+  between_50_99: 0
+}
+Жанрів у діапазоні 50–99 треків немає -> пороги 50 і 100 дають той самий результат.

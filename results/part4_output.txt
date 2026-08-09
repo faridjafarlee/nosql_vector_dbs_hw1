@@ -1,0 +1,79 @@
+
+============================================================
+Завдання 1. Індекс під точний збіг + діапазон + сортування
+============================================================
+
+--- ДО індексу (очікуємо COLLSCAN + SORT у пам'яті) ---
+  winningPlan stage:   SORT <- COLLSCAN
+  indexName:           null
+  nReturned:           354
+  totalKeysExamined:   0
+  totalDocsExamined:   113999
+  executionTimeMillis: 84
+
+Створено індекс: genre_popularity_danceability
+
+--- ПІСЛЯ індексу (очікуємо IXSCAN, без окремого SORT) ---
+  winningPlan stage:   FETCH <- IXSCAN
+  indexName:           genre_popularity_danceability
+  nReturned:           354
+  totalKeysExamined:   412
+  totalDocsExamined:   354
+  executionTimeMillis: 2
+
+============================================================
+Завдання 2. Складений індекс для фонової музики
+============================================================
+Створено індекс: work_music_idx
+
+--- Пошук музики для роботи (очікуємо IXSCAN work_music_idx) ---
+  winningPlan stage:   FETCH <- IXSCAN
+  indexName:           work_music_idx
+  nReturned:           16141
+  totalKeysExamined:   16602
+  totalDocsExamined:   16141
+  executionTimeMillis: 39
+
+============================================================
+Завдання 3. Перевірка на covered query
+============================================================
+
+--- q3 без проєкції (FETCH обов'язковий -> НЕ covered) ---
+  winningPlan stage:   FETCH <- IXSCAN
+  indexName:           genre_popularity_danceability
+  nReturned:           317
+  totalKeysExamined:   317
+  totalDocsExamined:   317
+  executionTimeMillis: 0
+
+--- q3 з проєкцією {track_genre, popularity, _id:0} ---
+  winningPlan stage:   PROJECTION_COVERED <- IXSCAN
+  indexName:           genre_popularity_danceability
+  nReturned:           317
+  totalKeysExamined:   317
+  totalDocsExamined:   0
+  executionTimeMillis: 0
+
+Поточні індекси колекції tracks:
+{
+  name: '_id_',
+  key: {
+    _id: 1
+  }
+}
+{
+  name: 'genre_popularity_danceability',
+  key: {
+    track_genre: 1,
+    popularity: -1,
+    'audio_features.danceability': 1
+  }
+}
+{
+  name: 'work_music_idx',
+  key: {
+    explicit: 1,
+    'audio_features.instrumentalness': 1,
+    'audio_features.speechiness': 1
+  }
+}
